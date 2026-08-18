@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>CodePulse - Project Risk Analyzer</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="navbar">
+      <div class="logo"><span>⚡</span> CodePulse</div>
+
+      <div class="status">
+        <span class="status-dot"></span>
+        ML Engine Online
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="badge">AI • MACHINE LEARNING • GITHUB</div>
+
+        <h1>
+          Predict Your Project's
+          <span>Risk Before It Fails.</span>
+        </h1>
+
+        <p>
+          CodePulse analyzes GitHub activity, development patterns, issues,
+          contributors and commit behavior to estimate project health.
+        </p>
+      </section>
+
+      <!-- Analyzer -->
+      <section class="analyzer">
+        <div class="card">
+          <h2>Analyze Repository</h2>
+
+          <p class="subtitle">
+            Enter a public GitHub repository to analyze its health.
+          </p>
+
+          <div class="input-group">
+            <label for="githubUrl"> GitHub Repository URL </label>
+
+            <input
+              type="text"
+              id="githubUrl"
+              placeholder="https://github.com/facebook/react"
+            />
+          </div>
+
+          <button id="analyzeBtn">
+            Analyze Repository
+            <span>→</span>
+          </button>
+
+          <p id="errorMessage" class="error"></p>
+        </div>
+      </section>
+
+      <!-- Loading -->
+      <section id="loading" class="loading hidden">
+        <div class="loader"></div>
+
+        <p>Analyzing repository...</p>
+
+        <span> Collecting GitHub data and running ML prediction </span>
+      </section>
+
+      <!-- Results -->
+      <section id="results" class="results hidden">
+        <div class="result-header">
+          <div>
+            <p class="result-label">ANALYSIS RESULT</p>
+
+            <h2 id="repositoryName">Repository</h2>
+          </div>
+
+          <div id="riskBadge" class="risk-badge">HIGH RISK</div>
+        </div>
+        <!-- Project Overview -->
+
+        <div class="project-overview">
+          <div class="project-info">
+            <p class="result-label">REPOSITORY</p>
+
+            <h2 id="projectTitle">Repository</h2>
+
+            <p id="projectDescription">Repository description</p>
+
+            <span id="projectLanguage" class="language-badge">
+              JavaScript
+            </span>
+          </div>
+
+          <div class="health-score">
+            <div class="score-ring">
+              <span id="healthScore">0</span>
+            </div>
+
+            <p>PROJECT HEALTH</p>
+
+            <strong id="healthLevel"> MEDIUM </strong>
+          </div>
+        </div>
+        <!-- Animated Risk Gauge -->
+
+        <div class="prediction-card">
+          <p>ML Failure Risk Prediction</p>
+
+          <div class="risk-gauge">
+            <div class="gauge-circle">
+              <svg viewBox="0 0 220 220">
+                <circle class="gauge-bg" cx="110" cy="110" r="88"></circle>
+
+                <circle
+                  id="gaugeProgress"
+                  class="gauge-progress"
+                  cx="110"
+                  cy="110"
+                  r="88"
+                ></circle>
+              </svg>
+
+              <div class="gauge-content">
+                <strong id="probability">0%</strong>
+
+                <span>FAILURE RISK</span>
+              </div>
+            </div>
+
+            <div id="gaugeRiskLabel" class="gauge-risk-label">ANALYZING</div>
+          </div>
+
+          <div class="progress">
+            <div id="progressBar"></div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+
+        <div class="stats">
+          <div class="stat-card">
+            <span>Commits</span>
+            <strong id="commits">0</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>Open Issues</span>
+            <strong id="openIssues">0</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>Contributors</span>
+            <strong id="contributors">0</strong>
+          </div>
+
+          <div class="stat-card">
+            <span>Days Since Last Commit</span>
+            <strong id="lastCommit">0</strong>
+          </div>
+        </div>
+
+        <!-- Repository Metrics -->
+
+        <div class="repository-metrics">
+          <div class="metric-card">
+            <span>⭐ Stars</span>
+            <strong id="stars">0</strong>
+          </div>
+
+          <div class="metric-card">
+            <span>🍴 Forks</span>
+            <strong id="forks">0</strong>
+          </div>
+
+          <div class="metric-card">
+            <span>👀 Watchers</span>
+            <strong id="watchers">0</strong>
+          </div>
+
+          <div class="metric-card">
+            <span>📦 Repository Size</span>
+            <strong id="repoSize">0 MB</strong>
+          </div>
+        </div>
+
+        <!-- ML Features -->
+
+        <div class="features-card">
+          <h3>ML Features</h3>
+
+          <div class="feature-row">
+            <span>Commit Frequency</span>
+            <strong id="commitFrequency">0</strong>
+          </div>
+
+          <div class="feature-row">
+            <span>Issue Resolution Rate</span>
+            <strong id="resolutionRate">0%</strong>
+          </div>
+        </div>
+
+        <!-- Why Prediction -->
+        <div class="why-card">
+          <div class="why-header">
+            <div>
+              <p class="result-label">MODEL EXPLANATION</p>
+              <h3>Why this prediction?</h3>
+            </div>
+
+            <span class="ai-badge">AI INSIGHT</span>
+          </div>
+
+          <div id="insights" class="insights">
+            <!-- JavaScript will insert insights here -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>CodePulse • ML-Based GitHub Project Risk Prediction</p>
+    </footer>
+    <canvas id="spiderCanvas"></canvas>
+
+    <script src="script.js"></script>
+    <button id="topBtn" class="top-btn">↑</button>
+  </body>
+</html>
